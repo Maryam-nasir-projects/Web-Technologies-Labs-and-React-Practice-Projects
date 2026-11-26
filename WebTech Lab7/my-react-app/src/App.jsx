@@ -1,28 +1,14 @@
-
-function Header() {
-  return <h1>Campus Card</h1>;
-}
-
-function Card() {
-  return (
-    <div className="card">
-      <div className="avatar">MN</div>
-      <h2>Maryam Nasir</h2>
-      <p>Computer Science · Semester 1</p>
-    </div>
-  );
-}
-
-function Footer() {
-  return (
-    <p className="footer">GuTech · 2026</p>
-  );
-}
+import Header from "./components/Header";
+import Card from "./components/Card";
+import Footer from "./components/Footer";
+import "./App.css";
 
 function App() {
   return (
     <div>
       <Header />
+      <Card />
+      <Card />
       <Card />
       <Footer />
     </div>
