@@ -1,7 +1,8 @@
-import TabTitle from "./practice/TabTitle";
+
+import BakeTimer from "./practice/BakeTimer";
 
 function App() {
-  return <TabTitle />;
+  return <BakeTimer />;
 }
 
 export default App;
