@@ -1,11 +1,7 @@
-import EffectLab from "./practice/EffectLab";
+import TabTitle from "./practice/TabTitle";
 
 function App() {
-  return (
-    <div>
-      <EffectLab />
-    </div>
-  );
+  return <TabTitle />;
 }
 
 export default App;
