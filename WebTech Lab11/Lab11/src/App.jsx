@@ -1,8 +1,8 @@
 
-import BakeTimer from "./practice/BakeTimer";
+import NoteBox from "./practice/NoteBox";
 
 function App() {
-  return <BakeTimer />;
+  return <NoteBox />;
 }
 
 export default App;
