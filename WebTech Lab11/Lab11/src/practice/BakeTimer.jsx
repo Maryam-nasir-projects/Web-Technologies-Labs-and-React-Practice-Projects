@@ -5,30 +5,34 @@ function BakeTimer() {
   const [secondsLeft, setSecondsLeft] = useState(10);
   const [running, setRunning] = useState(false);
 
-  // Convert seconds into minutes and seconds
-  const mins = Math.floor(secondsLeft / 60);
-  const secs = secondsLeft % 60;
-  const time = `${mins}:${secs < 10 ? "0" : ""}${secs}`;
-
-  // Start and stop the timer
+  // Effect 1: Timer interval
   useEffect(() => {
     if (!running) {
       return;
     }
 
-    const timer = setInterval(() => {
+    const intervalId = setInterval(() => {
       setSecondsLeft((s) => s - 1);
     }, 1000);
 
-    return () => clearInterval(timer);
+    // Cleanup
+    return () => {
+      clearInterval(intervalId);
+    };
   }, [running]);
 
-  // Stop timer when countdown reaches zero
+  // Effect 2: Stop timer at zero
   useEffect(() => {
     if (secondsLeft === 0) {
       setRunning(false);
     }
   }, [secondsLeft]);
+
+  // Calculate minutes and seconds
+  const mins = Math.floor(secondsLeft / 60);
+  const secs = secondsLeft % 60;
+
+  const timeText = `${mins}:${secs < 10 ? "0" : ""}${secs}`;
 
   function handleReset() {
     setRunning(false);
@@ -39,18 +43,18 @@ function BakeTimer() {
     <div>
       <h2>Oven Timer</h2>
 
-      <h1>{time}</h1>
+      <h1>{timeText}</h1>
 
       {secondsLeft === 0 && (
         <h3>Ding! Your bake is ready.</h3>
       )}
 
       <button
-  onClick={() => setRunning(!running)}
-  disabled={secondsLeft === 0}
->
-  {running ? "Pause" : "Start"}
-</button>
+        onClick={() => setRunning(!running)}
+        disabled={secondsLeft === 0}
+      >
+        {running ? "Pause" : "Start"}
+      </button>
 
       <button onClick={handleReset}>
         Reset
