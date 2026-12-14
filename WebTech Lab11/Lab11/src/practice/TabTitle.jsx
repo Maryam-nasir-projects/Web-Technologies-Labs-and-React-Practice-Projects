@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 
 function TabTitle() {
@@ -16,6 +17,7 @@ function TabTitle() {
   return (
     <div>
       <h2>Tab Title Counter</h2>
+
       <h3>In your cart: {count}</h3>
 
       <button onClick={() => setCount(count + 1)}>
