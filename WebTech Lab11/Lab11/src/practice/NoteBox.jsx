@@ -5,8 +5,7 @@ function NoteBox() {
   const [text, setText] = useState("");
   const [status, setStatus] = useState("");
 
-  const characterCount = text.length;
-
+  // Effect: Auto-save after typing stops
   useEffect(() => {
     if (text === "") {
       setStatus("");
@@ -15,28 +14,32 @@ function NoteBox() {
 
     setStatus("Typing...");
 
-    const timer = setTimeout(() => {
+    const timeoutId = setTimeout(() => {
       setStatus("Saved ✓");
     }, 1000);
 
-    return () => clearTimeout(timer);
+    // Cleanup: Cancel previous timeout
+    return () => {
+      clearTimeout(timeoutId);
+    };
   }, [text]);
+
+  // Calculate characters
+  const characterCount = text.length;
 
   return (
     <div>
-      <h2>Auto-save Note</h2>
+      <h2>Auto-Save Note</h2>
 
       <textarea
-        id="note"
-        name="note"
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder="Write your note here..."
         rows="6"
-        cols="40"
       />
 
       <p>{characterCount} characters</p>
+
       <p>{status}</p>
     </div>
   );
