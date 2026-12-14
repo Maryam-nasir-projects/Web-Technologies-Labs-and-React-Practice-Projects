@@ -6,7 +6,6 @@ function CourseFinder() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [tries, setTries] = useState(0);
 
   const categories = [
     "All",
@@ -16,6 +15,7 @@ function CourseFinder() {
     "Design"
   ];
 
+  // Fetch courses from server
   useEffect(() => {
     setLoading(true);
     setError("");
@@ -28,16 +28,23 @@ function CourseFinder() {
     fetch(url)
       .then((res) => {
         if (!res.ok) {
-          throw new Error("Unable to load courses");
+          throw new Error("Server said " + res.status);
         }
+
         return res.json();
       })
-      .then((data) => setCourses(data))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+      .then((data) => {
+        setCourses(data);
+      })
+      .catch((err) => {
+        setError(err.message);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, [category]);
 
-  }, [category, tries]);
-
+  // Calculate totals (not stored in state)
   const totalCourses = courses.length;
 
   const totalHours = courses.reduce(
@@ -47,9 +54,10 @@ function CourseFinder() {
 
   return (
     <div>
-      <h1>Course Finder</h1>
+      <h2>Course Finder</h2>
 
-      <div>
+      {/* Category Filter Buttons */}
+      <div className="category-filters">
         {categories.map((item) => (
           <button
             key={item}
@@ -61,39 +69,41 @@ function CourseFinder() {
         ))}
       </div>
 
+      {/* Loading */}
       {loading && <p>Loading courses...</p>}
 
-      {error && (
-        <>
-          <p>{error}</p>
-          <button onClick={() => setTries((t) => t + 1)}>
-            Try again
-          </button>
-        </>
-      )}
+      {/* Error */}
+      {error && <p>Error: {error}</p>}
 
+      {/* Course Cards */}
       {!loading && !error && (
         <>
-          <p>
-            {totalCourses} courses, {totalHours} hours in total
-          </p>
-
-          {courses.length === 0 ? (
-            <p>No courses found.</p>
-          ) : (
-            courses.map((course) => (
+          <div className="course-list">
+            {courses.map((course) => (
               <div className="card" key={course.id}>
                 <h3>{course.title}</h3>
+
                 <p>Category: {course.category}</p>
+
                 <p>Hours: {course.hours}</p>
+
                 <p>
                   {course.price === 0
                     ? "Free"
-                    : `Rs. ${course.price}`}
+                    : `Rs ${course.price}`}
                 </p>
               </div>
-            ))
+            ))}
+          </div>
+
+          {courses.length === 0 && (
+            <p>No courses found.</p>
           )}
+
+          {/* Computed Totals */}
+          <h3>
+            {totalCourses} courses, {totalHours} hours in total
+          </h3>
         </>
       )}
     </div>
