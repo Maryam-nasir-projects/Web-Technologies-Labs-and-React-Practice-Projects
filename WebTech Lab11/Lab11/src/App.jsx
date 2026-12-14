@@ -1,7 +1,7 @@
-import CourseFinder from "./practice/CourseFinder";
+import CourseExplorer from "./practice/CourseExplorer";
 
 function App() {
-  return <CourseFinder />;
+  return <CourseExplorer />;
 }
 
 export default App;

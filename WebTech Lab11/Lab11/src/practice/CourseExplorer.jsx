@@ -26,7 +26,7 @@ function CourseExplorer() {
       .finally(() => setLoading(false));
   }, [tries]);
 
-  // Live timer with cleanup
+  // Timer with cleanup
   useEffect(() => {
     const timer = setInterval(() => {
       setSeconds((s) => s + 1);
@@ -73,6 +73,10 @@ function CourseExplorer() {
   return (
     <div>
       <h1>Course Explorer</h1>
+
+      <button onClick={() => setTries((t) => t + 1)}>
+        Refresh Courses
+      </button>
 
       <p>Time on page: {seconds} seconds</p>
 
