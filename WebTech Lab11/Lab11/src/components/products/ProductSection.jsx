@@ -13,8 +13,6 @@ function ProductSection({
     <section className="products-section">
       <h2>Fresh from the oven</h2>
 
-      <p>{products.length} products found</p>
-
       <input
         type="text"
         placeholder="Search products..."
@@ -22,10 +20,18 @@ function ProductSection({
         onChange={(e) => setSearch(e.target.value)}
       />
 
-      {loading && <p>Searching products...</p>}
+      {loading && (
+        <p>
+          {search.trim() ? "Searching products..." : "Loading products..."}
+        </p>
+      )}
+
+      {!loading && (
+        <p>{products.length} products found</p>
+      )}
 
       {!loading && products.length === 0 && (
-        <p>No products match</p>
+        <p>No products match "{search}"</p>
       )}
 
       <div className="products">
