@@ -1,19 +1,19 @@
 
 import ProductCard from "./ProductCard";
-import { products } from "../../data/products.js";
 
-function ProductSection({ cartIds, toggleCart, search, setSearch }) {
-
-  const filteredProducts = products.filter((product) =>
-    product.name.toLowerCase().includes(search.toLowerCase())
-  );
-
+function ProductSection({
+  products,
+  cartIds,
+  toggleCart,
+  search,
+  setSearch,
+  loading
+}) {
   return (
     <section className="products-section">
       <h2>Fresh from the oven</h2>
-      <p>
-  {filteredProducts.length} of {products.length} products
-</p>
+
+      <p>{products.length} products found</p>
 
       <input
         type="text"
@@ -22,23 +22,25 @@ function ProductSection({ cartIds, toggleCart, search, setSearch }) {
         onChange={(e) => setSearch(e.target.value)}
       />
 
+      {loading && <p>Searching products...</p>}
+
+      {!loading && products.length === 0 && (
+        <p>No products match</p>
+      )}
+
       <div className="products">
-        {filteredProducts.length === 0 ? (
-          <p>No products match</p>
-        ) : (
-          filteredProducts.map((product) => (
-            <ProductCard
-              key={product.id}
-              name={product.name}
-              price={product.price}
-              inStock={product.inStock}
-              left={product.left}
-              description={product.description}
-              cartIds={cartIds}
-              toggleCart={toggleCart}
-            />
-          ))
-        )}
+        {products.map((product) => (
+          <ProductCard
+            key={product.id}
+            name={product.name}
+            price={product.price}
+            inStock={product.inStock}
+            left={product.left}
+            description={product.description}
+            cartIds={cartIds}
+            toggleCart={toggleCart}
+          />
+        ))}
       </div>
     </section>
   );

@@ -1,8 +1,10 @@
 
-import { products } from "../../data/products.js";
-
-export default function CartSummary({ cartIds, toggleCart, clearCart }) {
-
+export default function CartSummary({
+  products,
+  cartIds,
+  toggleCart,
+  clearCart
+}) {
   const cartItems = products.filter((product) =>
     cartIds.includes(product.name)
   );
@@ -12,11 +14,13 @@ export default function CartSummary({ cartIds, toggleCart, clearCart }) {
     0
   );
 
-  const delivery = subtotal >= 3000 ? 0 : 100;
+  const delivery =
+    subtotal >= 3000 ? 0 : cartItems.length === 0 ? 0 : 100;
+
   const total = subtotal + delivery;
 
   return (
-    <section>
+    <section className="cart-summary">
       <h2>Your box</h2>
 
       {cartItems.length === 0 ? (
@@ -24,22 +28,23 @@ export default function CartSummary({ cartIds, toggleCart, clearCart }) {
       ) : (
         <>
           {cartItems.map((item) => (
-  <div key={item.name}>
-    <p>{item.name}</p>
-    <p>Rs. {item.price}</p>
+            <div key={item.id}>
+              <p>{item.name}</p>
+              <p>Rs. {item.price}</p>
 
-    <button onClick={() => toggleCart(item.name)}>
-      Remove
-    </button>
-  </div>
-))}
+              <button onClick={() => toggleCart(item.name)}>
+                Remove
+              </button>
+            </div>
+          ))}
 
           <hr />
 
           <p>Subtotal: Rs. {subtotal}</p>
+
           <button onClick={clearCart}>
-  Clear Cart
-</button>
+            Clear Cart
+          </button>
 
           <p>
             Delivery: {delivery === 0 ? "Free" : `Rs. ${delivery}`}

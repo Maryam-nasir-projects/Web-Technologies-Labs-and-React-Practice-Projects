@@ -14,7 +14,7 @@ function CourseExplorer() {
     setLoading(true);
     setError("");
 
-    fetch("https://api.gutech.example/courses")
+    fetch("/courses")
       .then((res) => {
         if (!res.ok) {
           throw new Error("Unable to load courses");

@@ -6,6 +6,7 @@ function CourseFinder() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [tries, setTries] = useState(0);
 
   const categories = [
     "All",
@@ -21,8 +22,8 @@ function CourseFinder() {
 
     const url =
       category === "All"
-        ? "https://api.gutech.example/courses"
-        : `https://api.gutech.example/courses?category=${encodeURIComponent(category)}`;
+        ? "/courses"
+        : `/courses?category=${encodeURIComponent(category)}`;
 
     fetch(url)
       .then((res) => {
@@ -35,9 +36,8 @@ function CourseFinder() {
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
 
-  }, [category]);
+  }, [category, tries]);
 
-  // Computed totals
   const totalCourses = courses.length;
 
   const totalHours = courses.reduce(
@@ -49,7 +49,6 @@ function CourseFinder() {
     <div>
       <h1>Course Finder</h1>
 
-      {/* Category buttons */}
       <div>
         {categories.map((item) => (
           <button
@@ -64,7 +63,14 @@ function CourseFinder() {
 
       {loading && <p>Loading courses...</p>}
 
-      {error && <p>{error}</p>}
+      {error && (
+        <>
+          <p>{error}</p>
+          <button onClick={() => setTries((t) => t + 1)}>
+            Try again
+          </button>
+        </>
+      )}
 
       {!loading && !error && (
         <>
@@ -72,21 +78,22 @@ function CourseFinder() {
             {totalCourses} courses, {totalHours} hours in total
           </p>
 
-          {courses.map((course) => (
-            <div className="card" key={course.id}>
-              <h3>{course.title}</h3>
-
-              <p>Category: {course.category}</p>
-
-              <p>Hours: {course.hours}</p>
-
-              <p>
-                {course.price === 0
-                  ? "Free"
-                  : `Rs. ${course.price}`}
-              </p>
-            </div>
-          ))}
+          {courses.length === 0 ? (
+            <p>No courses found.</p>
+          ) : (
+            courses.map((course) => (
+              <div className="card" key={course.id}>
+                <h3>{course.title}</h3>
+                <p>Category: {course.category}</p>
+                <p>Hours: {course.hours}</p>
+                <p>
+                  {course.price === 0
+                    ? "Free"
+                    : `Rs. ${course.price}`}
+                </p>
+              </div>
+            ))
+          )}
         </>
       )}
     </div>

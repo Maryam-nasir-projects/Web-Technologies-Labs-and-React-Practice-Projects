@@ -2,8 +2,15 @@
 import { useState } from "react";
 import Badge from "./Badge";
 
-function ProductCard({ name, price, inStock, left, description, cartIds, toggleCart }) {
-
+function ProductCard({
+  name,
+  price,
+  inStock,
+  left,
+  description,
+  cartIds,
+  toggleCart
+}) {
   const [qty, setQty] = useState(1);
   const [soldOut, setSoldOut] = useState(!inStock);
   const [showDetails, setShowDetails] = useState(false);
@@ -11,7 +18,6 @@ function ProductCard({ name, price, inStock, left, description, cartIds, toggleC
 
   return (
     <div className="card">
-
       {soldOut && <Badge text="Sold out" />}
 
       <h3>
@@ -30,13 +36,18 @@ function ProductCard({ name, price, inStock, left, description, cartIds, toggleC
       {!soldOut && (
         <>
           <div>
-            <button onClick={() => setQty(Math.max(1, qty - 1))}>
+            <button
+              onClick={() => setQty(Math.max(1, qty - 1))}
+            >
               -
             </button>
 
             <span> {qty} </span>
 
-            <button onClick={() => setQty(qty + 1)}>
+            <button
+              onClick={() => setQty(Math.min(left, qty + 1))}
+              disabled={qty >= left}
+            >
               +
             </button>
           </div>
@@ -71,7 +82,6 @@ function ProductCard({ name, price, inStock, left, description, cartIds, toggleC
 
         {showDetails && <p>{description}</p>}
       </div>
-
     </div>
   );
 }
